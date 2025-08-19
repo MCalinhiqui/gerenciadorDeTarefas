@@ -1,0 +1,15 @@
+# Build e distribuições
+/build/
+/dist/
+
+# NetBeans private
+/nbproject/private
+
+# IntélliJ
+/.idea/
+/*.iml
+
+# Logs e temporários
+*.log
+*.tmp
+
