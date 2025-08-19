@@ -5,20 +5,35 @@ Esta aplicação permite gerenciar tarefas ou atividades, para todo tipo de pess
 
 ## Screenshots
 
-**Tela principal**
-![Tela principal](./doc/img/telaPrincipal.png)
+<p align="center">
+  <em>Tela principal</em>
+  <br>
+  <img src="./doc/img/telaPrincipal.png" alt="Tela principal" width="400"/>
+</p>
 
-**Tela principal com descrição de tarefa**
-![Tela principal com descrição de tarefa](doc/img/telaPrincipal-comDescricaoDeTarefa.png)
+<p align="center">
+  <em>Tela principal com descrição de tarefa</em>
+  <br>
+  <img src="./doc/img/telaPrincipal-comDescricaoDeTarefa.png" alt="Tela principal com descrição de tarefa" width="400"/>
+</p>
 
-**Tela de registro de tarefa**
-![Tela de registro de tarefa](./doc/img/telaDeRegistroDeTarefa.png)
+<p align="center">
+  <em>Tela de registro de tarefa</em>
+  <br>
+  <img src="./doc/img/telaDeRegistroDeTarefa.png" alt="Tela de registro de tarefa" width="400"/>
+</p>
 
-**Tela de edição de tarefa**
-![Tela de edição de tarefa](./doc/img/telaDeEdicaoDeTarefa.png)
+<p align="center">
+  <em>Tela de edição de tarefa</em>
+  <br>
+  <img src="./doc/img/telaDeEdicaoDeTarefa.png" alt="Tela de edição de tarefa" width="400"/>
+</p>
 
-**Tela de exclusão**
-![Tela de exclusão](./doc/img/telaDeExclusao.png)
+<p align="center">
+  <em>Tela de exclusão</em>
+  <br>
+  <img src="./doc/img/telaDeExclusao.png" alt="Tela de exclusão" width="400"/>
+</p>
 
 ## Funcionalidades
 
