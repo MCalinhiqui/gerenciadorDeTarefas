@@ -121,7 +121,7 @@ Este projeto utiliza as seguintes bibliotecas (já incluídas na pasta `lib/`):
 - PostgreSQL JDBC Driver
 - Hibernate Core
 - JUnit
-- 
+  
 ## 👨🏽‍💻 Autor
 
 - [Moisés Calinhiqui](https://www.github.com/mcalinhiqui)
