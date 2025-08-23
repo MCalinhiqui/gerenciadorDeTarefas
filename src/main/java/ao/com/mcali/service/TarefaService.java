@@ -1,10 +1,9 @@
-package main.java.ao.com.mcali.service;
+package ao.com.mcali.service;
 
-import main.java.ao.com.mcali.dao.ITarefaDao;
-import main.java.ao.com.mcali.domain.Tarefa;
+import ao.com.mcali.dao.ITarefaDao;
+import ao.com.mcali.domain.Tarefa;
 import java.sql.SQLException;
 import java.util.List;
-import org.hibernate.exception.ConstraintViolationException;
 
 /**
  *
@@ -30,7 +29,7 @@ public class TarefaService implements ITarefaService {
                 }
             }
             if (isCadatrada) {
-                throw new ConstraintViolationException("", new SQLException(),"");
+                throw new RuntimeException();
             } else {
                 tarefa = this.tarefaDao.cadastrar(tarefa);
                 return tarefa;
@@ -40,7 +39,7 @@ public class TarefaService implements ITarefaService {
     }
 
     @Override
-    public Tarefa consultar(Long id) throws SQLException{
+    public Tarefa consultar(String id) throws SQLException{
         Tarefa tarefa = tarefaDao.consultar(id);
         return tarefa;
     }

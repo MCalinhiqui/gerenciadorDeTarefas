@@ -46,82 +46,78 @@ Esta aplicação permite gerenciar tarefas ou atividades, para todo tipo de pess
 
 Este projecto serviu para colocar em prática alguns novos conceitos da programação com linguagem Java que eu aprendi até aqui, incluindo:
 - POO
+- Morphia
 - Collections
 - Annotations
-- Hibernate com JPA
+- Hibernate JPA
 - Lambda expressions
-- JDBC com PostgreSQL
+- JDBC com PostgreSQL e Mongodb
 - Exceptions (lançamento e tratamento)
 
 ## 📂 Estrutura de diretórios
 
     doc/
-    lib/
-    nbproject/
     src/
-    └──main/
-       ├──java/
-       │   └──ao/
-       │      └──com/
-       │         └──mcali/
-       │            ├──app/ - Classe principal da aplicação
-       │            ├──controller/ - Controladores (lógica das telas Swing)
-       │            ├──dao/ - Acesso a dados (Hibernate/JPA)
-       │            ├──domain/ -  Entidades do sistema
-       │            ├──service/ - Regras de negócio
-       │            └──ui/ - Telas em Swing
-       └──resources/
-          └──META-INF/ - Arquivos de configuração (ex: persistence.xml)
-    test/
-    └──main/
-       ├──java/
-       │   └──ao/
-       │      └──com/
-       │         └──mcali/ - Testes unitários JUnit
-       └──resources/ - Recursos de teste
+    ├──main/
+    │  ├──java/
+    │  │  └──ao/
+    │  │     └──com/
+    │  │        └──mcali/
+    │  │           ├──app/ - Classe principal da aplicação
+    │  │           ├──controller/ - Controladores (lógica das telas Swing)
+    │  │           ├──dao/ - Acesso a dados (Hibernate/JPA)
+    │  │           ├──domain/ -  Entidades do sistema
+    │  │           ├──morphia/ - conexão com mongoDB
+    │  │           ├──service/ - Regras de negócio
+    │  │           └──ui/ - Telas em Swing
+    │  └──resources/ - Recursos de execução
+    └──test/
+       └──main/
+          ├──java/
+          │  └──ao/
+          │     └──com/
+          │        └──mcali/ - Testes unitários JUnit
+          └──resources/ - Recursos de teste
     build.xml
+    LICENSE.txt
+    listaDeTarefas.iml
     manifest.mf
+    pom.xml
     README.md
 
 ## ⚙️ Tecnologias utilizadas
 
 - IDE: NetBeans
-- JDK (versão 24)
-- JUnit (versão 4)
-- Banco de Dados: PostgreSQL
+- JDK 24
+- JUnit4
+- Banco de Dados: MongoDb
 - Swing (para interface gráfica)
-- JPA / Hibernate (para persistência)
-- 
+- Morphia (para persistência)
+- Apache Maven (para gerenciar as dependências)
+
 ## 🚀 Como Executar
 
 1. **Pré-requisitos**
-- Java JDK 24+ instalado
-- Banco de dados configurado (PostgreSQL)
+- Java JDK 17+ instalado
+- Servidor de banco de dados configurado (MongoDB)
 - Git (para clonar o projeto)
 
 2. **Clonar o repositório**
    ```bash
    git clone https://github.com/MCalinhiqui/gerenciadorDeTarefas
    ```
-3. **Configurar o banco de dados**
-- Crie um banco de dados no seu SGBD.
--  Configure as credenciais no arquivo:
-   src/main/resources/META-INF/persistence.xml
+3. **Configurar o endereço do servidor mongodb**
+- Configure as credenciais no arquivo: 
+   `src/main/java/ao/com/mcali/morphia/MorphiaFactory.java`
+- Dentro do arquivo, localize esta linha e introduza os dados do seu servidor:`"mongodb://user:password@host:porta"`
+- Elimine `user:password@` do endereço caso não tenha definido um user e uma senha
 
 4. **Compilar e Executar a aplicação**
 
    Rodando direto pela sua IDE (NetBeans/IntelliJ/Eclipse):
-- Clique com o botão direito na classe Application.java
+- Clique com o botão direito na classe `src/main/java/ao/com/mcali/app/Application.java`
 - Escolha Run File / Run 'Application.main()
 
-5. **Dependências externas**
-
-Este projeto utiliza as seguintes bibliotecas (já incluídas na pasta `lib/`):
-
-- PostgreSQL JDBC Driver
-- Hibernate Core
-- JUnit
-  
 ## 👨🏽‍💻 Autor
 
 - [Moisés Calinhiqui](https://www.github.com/mcalinhiqui)

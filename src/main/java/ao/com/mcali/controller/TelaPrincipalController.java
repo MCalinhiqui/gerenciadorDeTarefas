@@ -2,14 +2,14 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package main.java.ao.com.mcali.controller;
+package ao.com.mcali.controller;
 
-import main.java.ao.com.mcali.dao.TarefaDao;
-import main.java.ao.com.mcali.domain.Tarefa;
-import main.java.ao.com.mcali.service.ITarefaService;
-import main.java.ao.com.mcali.service.TarefaService;
-import main.java.ao.com.mcali.ui.TelaDeRegistroDialog;
-import main.java.ao.com.mcali.ui.TelaPrincipalForm;
+import ao.com.mcali.dao.TarefaDao;
+import ao.com.mcali.domain.Tarefa;
+import ao.com.mcali.service.ITarefaService;
+import ao.com.mcali.service.TarefaService;
+import ao.com.mcali.ui.TelaDeRegistroDialog;
+import ao.com.mcali.ui.TelaPrincipalForm;
 import java.sql.SQLException;
 import java.util.List;
 import javax.swing.table.DefaultTableModel;
