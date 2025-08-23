@@ -1,19 +1,13 @@
-package main.java.ao.com.mcali.controller;
+package ao.com.mcali.controller;
 
-import main.java.ao.com.mcali.dao.TarefaDao;
-import main.java.ao.com.mcali.domain.Tarefa;
-import main.java.ao.com.mcali.service.ITarefaService;
-import main.java.ao.com.mcali.service.TarefaService;
-import main.java.ao.com.mcali.ui.TelaDeRegistroDialog;
-import main.java.ao.com.mcali.ui.TelaPrincipalForm;
+import ao.com.mcali.dao.TarefaDao;
+import ao.com.mcali.domain.Tarefa;
+import ao.com.mcali.service.ITarefaService;
+import ao.com.mcali.service.TarefaService;
+import ao.com.mcali.ui.TelaDeRegistroDialog;
+import ao.com.mcali.ui.TelaPrincipalForm;
 
 import java.sql.SQLException;
-import java.util.jar.JarOutputStream;
-
-import org.hibernate.exception.ConstraintViolationException;
-import org.postgresql.util.PSQLException;
-
-import javax.persistence.RollbackException;
 import javax.swing.*;
 
 /**
@@ -49,7 +43,7 @@ public class TelaDeRegistroController {
             } else {
                 this.telaDeRegistro.dispose();
             }
-        } catch (ConstraintViolationException e) {
+        } catch (Exception e) {
             exibirMensagem("Já existe uma tarefa com este título, por favor insira outro.");
         }
     }
@@ -72,7 +66,7 @@ public class TelaDeRegistroController {
                 tarefaService.atualizar(tarefa);
                 this.telaDeRegistro.dispose();
             }
-        } catch (RollbackException e) {
+        } catch (Exception e) {
             this.telaDeRegistro.getjLabelInformacao().setText("\"Já existe uma tarefa com este título!\"");
             this.telaDeRegistro.getjLabelInformacao().setVisible(true);
         }

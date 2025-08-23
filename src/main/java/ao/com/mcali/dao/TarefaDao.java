@@ -1,90 +1,51 @@
-package main.java.ao.com.mcali.dao;
+package ao.com.mcali.dao;
 
-import main.java.ao.com.mcali.domain.Tarefa;
+
+import ao.com.mcali.domain.Tarefa;
+import ao.com.mcali.morphia.MorphiaFactory;
+import dev.morphia.Datastore;
+
 import java.sql.SQLException;
 import java.util.List;
-import javax.persistence.EntityManager;
-import javax.persistence.EntityManagerFactory;
-import javax.persistence.Persistence;
-import org.hibernate.exception.ConstraintViolationException;
+import java.util.concurrent.atomic.AtomicReference;
 
 /**
  *
  * @author mcalinhiqui
  */
 public class TarefaDao implements ITarefaDao {
+    private final Datastore datastore = MorphiaFactory.getDataStore();
 
     @Override
     public Tarefa cadastrar(Tarefa tarefa) throws SQLException{
-        EntityManagerFactory entityManagerFactory = Persistence.createEntityManagerFactory("TarefasJPA");
-        EntityManager entityManager = entityManagerFactory.createEntityManager();
-
-        entityManager.getTransaction().begin();
-        entityManager.persist(tarefa);
-        entityManager.getTransaction().commit();
-
-        entityManager.close();
-        entityManagerFactory.close();
-
-        return tarefa;
+        return datastore.save(tarefa);
     }
 
     @Override
-    public Tarefa consultar(Long id) throws SQLException{
-        EntityManagerFactory entityManagerFactory = Persistence.createEntityManagerFactory("TarefasJPA");
-        EntityManager entityManager = entityManagerFactory.createEntityManager();
-
-        entityManager.getTransaction().begin();
-        Tarefa tarefa = entityManager.find(Tarefa.class, id);
-        entityManager.getTransaction().commit();
-
-        entityManager.close();
-        entityManagerFactory.close();
-
-        return tarefa;
+    public Tarefa consultar(String id) throws SQLException{
+        AtomicReference<Tarefa> t = new AtomicReference<>();
+        List<Tarefa> list = datastore.find(Tarefa.class).stream().toList();
+        list.forEach(tarefa -> {
+            if(tarefa.getId().equals(id)) {
+                t.set(tarefa);
+            }
+        });
+        return t.get();
     }
 
     @Override
     public Tarefa atualizar(Tarefa tarefa) throws SQLException{
-        EntityManagerFactory entityManagerFactory = Persistence.createEntityManagerFactory("TarefasJPA");
-        EntityManager entityManager = entityManagerFactory.createEntityManager();
-
-        entityManager.getTransaction().begin();
-        tarefa = entityManager.merge(tarefa);
-        entityManager.getTransaction().commit();
-
-        entityManager.close();
-        entityManagerFactory.close();
-        
-        return tarefa;
+        return datastore.save(tarefa);
     }
 
     @Override
     public void deletar(Tarefa tarefa) throws SQLException{
-        EntityManagerFactory entityManagerFactory = Persistence.createEntityManagerFactory("TarefasJPA");
-        EntityManager entityManager = entityManagerFactory.createEntityManager();
-
-        entityManager.getTransaction().begin();
-        tarefa = entityManager.merge(tarefa);
-        entityManager.remove(tarefa);
-        entityManager.getTransaction().commit();
-
-        entityManager.close();
-        entityManagerFactory.close();
+        datastore.delete(tarefa);
     }
 
     @Override
     public List<Tarefa> consultarTodas() throws SQLException{
-        EntityManagerFactory entityManagerFactory = Persistence.createEntityManagerFactory("TarefasJPA");
-        EntityManager entityManager = entityManagerFactory.createEntityManager();
-
-        entityManager.getTransaction().begin();
-        List<Tarefa> list = entityManager.createQuery("SELECT t FROM Tarefa t", Tarefa.class).getResultList();
-        entityManager.getTransaction().commit();
-
-        entityManager.close();
-        entityManagerFactory.close();
-
+        List<Tarefa> list = datastore.find(Tarefa.class).stream().toList();
         return list;
     }
 

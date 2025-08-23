@@ -2,9 +2,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package main.java.ao.com.mcali.ui;
+package ao.com.mcali.ui;
 
-import main.java.ao.com.mcali.controller.TelaPrincipalController;
+import ao.com.mcali.controller.TelaPrincipalController;
 import java.sql.SQLException;
 import javax.swing.JLabel;
 import javax.swing.JTable;

@@ -1,6 +1,6 @@
-package main.java.ao.com.mcali.service;
+package ao.com.mcali.service;
 
-import main.java.ao.com.mcali.dao.ITarefaDao;
+import ao.com.mcali.dao.ITarefaDao;
 /**
  *
  * @author mcalinhiqui

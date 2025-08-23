@@ -1,30 +1,24 @@
-package main.java.ao.com.mcali.domain;
+package ao.com.mcali.domain;
 
-import javax.persistence.*;
+import dev.morphia.*;
+import dev.morphia.annotations.Entity;
+import dev.morphia.annotations.Id;
 
 /**
  *
  * @author mcalinhiqui
  */
-
-@Entity
-@Table(name = "tb_tarefa")
+@Entity(value = "DB_Tarefa")
 public class Tarefa {
-    
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-    
-    @Column(length = 50, nullable = false, unique = true)
+    private Object id;
+
     private String titulo;
-    
-    @Column(length = 3000, nullable = true)
+
     private String descricao;
-    
-    @Enumerated(EnumType.STRING)
-    @Column()
+
     private Estado estado;
-    
+
     private enum Estado{
         PENDENTE, CONCLUIDA, ANULADA
     };
@@ -38,8 +32,8 @@ public class Tarefa {
         this.estado = Estado.PENDENTE;
     }
 
-    public Long getId() {
-        return id;
+    public String getId() {
+        return id.toString();
     }
 
     public void setId(Long id) {
